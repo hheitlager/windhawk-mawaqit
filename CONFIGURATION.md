@@ -1,20 +1,20 @@
 # Configuration reference
 
-This guide describes the planned **v0.8.0** settings. The update is still in final testing; v0.7.1 remains the latest public catalog release. Configure options in Windhawk’s normal **Settings** tab. The names below are the setting paths within their groups.
+This guide describes the v0.8.0 source settings. Release preparation is complete in the repository, but the latest release information here still identifies v0.7.1 as the latest public Windhawk catalog release. Check the catalog before treating v0.8.0 as publicly available. Configure options in Windhawk’s normal **Settings** tab. Setting names are grouped by their parent sections; for example, `General.Theme`, `TaskbarPill.Layout.Style`, and `Popup.Typography.TextShadow`.
 
 > **Upgrading from v0.7.1:** back up your settings first. The new structure preserves your mosque identifier, selected theme, and taskbar position. Other display, layout, appearance, popup, and custom-color settings reset to the v0.8 defaults. There is no migration helper bundled with this release; reapply other preferences manually.
 
 ## General
 
-| Setting | Default | Values / purpose |
-|---|---:|---|
-| `Mosque` | `al-haram-makkah-saudi-arabia` | Mawaqit mosque identifier or full URL |
-| `Theme` | `system` | `system`, `monochrome`, `traditional`, `catppuccin`, `catppuccin-latte`, `emberveil`, `emberveil-midnight`, `emberveil-daybreak`, `emerald-mosque`, `dracula`, `dracula-light`, `nord`, `nord-light`, `gruvbox`, `gruvbox-light`, `tokyo-night`, `tokyo-night-day`, `solarized-dark`, `solarized-light`, `rose-pine`, `everforest`, `synthwave-84`, `flexoki`, `kanagawa`, `ayu`, `one-dark`, `custom` |
-| `AutomaticTheme` | `false` | Switch between supported light/dark counterparts when Windows appearance changes |
-| `Position` | `before-tray` | `before-tray`, `after-tray`, `before-start`, `before-icons`, `after-icons`, `center` (experimental) |
-| `TimeFormat` | `24h` | `24h` or `12h`; affects scheduled times, not countdowns or Iqamah offsets |
-| `ShowAmPm` | `true` | Show AM/PM for 12-hour times; ignored in 24-hour format |
-
+| Setting          |                        Default | Values / purpose                                                                                                                                                                                                                                                                                                                                                                                       |
+| ---------------- | -----------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Mosque`         | `al-haram-makkah-saudi-arabia` | Mawaqit mosque identifier or full URL                                                                                                                                                                                                                                                                                                                                                                  |
+| `Theme`          |                       `system` | `system`, `monochrome`, `traditional`, `catppuccin`, `catppuccin-latte`, `emberveil`, `emberveil-midnight`, `emberveil-daybreak`, `emerald-mosque`, `dracula`, `dracula-light`, `nord`, `nord-light`, `gruvbox`, `gruvbox-light`, `tokyo-night`, `tokyo-night-day`, `solarized-dark`, `solarized-light`, `rose-pine`, `everforest`, `synthwave-84`, `flexoki`, `kanagawa`, `ayu`, `one-dark`, `custom` |
+| `AutomaticTheme` |                        `false` | Switch between supported light/dark counterparts when Windows appearance changes                                                                                                                                                                                                                                                                                                                       |
+| `Position`       |                  `before-tray` | `before-tray`, `after-tray`, `before-start`, `before-icons`, `after-icons`, `center` (experimental)                                                                                                                                                                                                                                                                                                    |
+| `TimeFormat`     |                          `24h` | `24h` or `12h`; affects scheduled times, not countdowns or Iqamah offsets                                                                                                                                                                                                                                                                                                                              |
+| `ShowAmPm`       |                         `true` | Show AM/PM for 12-hour times; ignored in 24-hour format                                                                                                                                                                                                                                                                                                                                                |
+| `TextShadow`     |                        `false` | Add a subtle shadow to popup text                                                                                                                                                                                                                                                                                                                                                                      |
 To find your mosque, open its page on [Mawaqit](https://mawaqit.net/) and copy the full URL or final URL segment into `Mosque`.
 
 ## Taskbar pill
@@ -113,7 +113,9 @@ Hover-opened popups close after the pointer leaves both the pill and popup. Clic
 
 ## Theme color overrides
 
-All values are empty by default and accept `#RRGGBB` or `RRGGBB` (six hexadecimal digits). Surrounding whitespace is ignored. Empty or invalid values inherit the resolved theme color. Nonempty overrides apply to any selected theme until cleared.
+All values are empty by default and accept `#RRGGBB` or `RRGGBB` (six hexadecimal digits). Surrounding whitespace is ignored. Empty or invalid values inherit the resolved theme color. 
+
+Nonempty overrides apply when switching themes until cleared, except `Pill.Separator`, which is shown only with the Custom theme. Empty or invalid values inherit the resolved theme color. All override fields are empty by default and accept `#RRGGBB` or `RRGGBB` (six hexadecimal digits).
 
 | Group | Available color roles |
 |---|---|

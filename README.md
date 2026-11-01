@@ -2,9 +2,9 @@
 
 Bring your mosque’s prayer times to the **Windows 11 taskbar** with a live countdown, a prayer schedule popup, and customizable themes. An unofficial [Windhawk](https://windhawk.net/) mod.
 
-> **Upcoming release:** v0.8.0 is in final testing. The latest public catalog release remains v0.7.1.
+> **Current public release version:** v0.8.0
 >
-> **Before upgrading to v0.8.0:** back up your current settings. The new settings structure resets existing appearance, layout, popup, display, and custom-color choices to v0.8.0 defaults. Your **mosque identifier, selected theme, and taskbar position** are preserved. No migration helper is included with this release, so other settings must be reapplied manually.
+> **Before upgrading from v0.7.1:** back up your current settings. The new settings structure resets existing appearance, layout, popup, display, and custom-color choices to v0.8.0 defaults. Your **mosque identifier, selected theme, and taskbar position** are preserved. The release does not include the optional PowerShell migration helper; reapply other settings manually.
 
 | Windows / System | Traditional Islamic |
 |:---:|:---:|
