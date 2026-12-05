@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "nl",
-  "revision": 4,
+  "revision": 5,
   "strings": {
     "Today": "Vandaag",
     "Yesterday": "Gisteren",
@@ -59,7 +59,7 @@
     "Popup": "Pop-up",
     "Theme & colors": "Thema en kleuren",
     "Advanced": "Geavanceerd",
-    "Display language": "Weergavetaal",
+    "Display language": "Taalweergave",
     "Follow Windows": "Windows volgen",
     "English": "English",
     "Nederlands": "Nederlands",
@@ -279,10 +279,9 @@
     "Could not discard draft.": "De wijzigingen konden niet worden verworpen.",
     "Submit a translation": "Vertaling indienen",
     "Open a GitHub draft and attach your language pack.": "Open een concept op GitHub en voeg je taalpakket als bijlage toe.",
-    "Nederlands (Download)": "Nederlands (Downloaden)",
-    "Display language · Updates available": "Weergavetaal · Updates beschikbaar",
     "Download available language pack updates": "Download beschikbare updates voor taalpakketten",
     "Language pack update requested.": "Update voor taalpakket aangevraagd.",
-    "Language pack updated.": "Taalpakket bijgewerkt."
+    "Language pack updated.": "Taalpakket bijgewerkt.",
+    "Update available": "Update beschikbaar"
   }
 }
