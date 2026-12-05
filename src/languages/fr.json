@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "fr",
-  "revision": 1,
+  "revision": 2,
   "strings": {
     "Today": "Aujourd’hui",
     "Yesterday": "Hier",
@@ -297,6 +297,23 @@
     "250 ms": "250 ms",
     "750 ms": "750 ms",
     "Loading...": "Chargement…",
-    "AH": "AH"
+    "AH": "AH",
+    "Grand mosque": "Grande mosquée",
+    "Open hands (Du’a)": "Mains ouvertes (dou’a)",
+    "Crescent and star": "Croissant et étoile",
+    "Clock": "Horloge",
+    "Celestial (preview)": "Icônes célestes (aperçu)",
+    "Schedule icon style": "Style des icônes du calendrier de prière",
+    "Prayer notifications": "Notifications de prière",
+    "Get Windows alerts at prayer time. Use the bells in the schedule to mute individual prayers.": "Recevez une notification Windows à l’heure de la prière. Utilisez les cloches du calendrier pour désactiver les notifications de chaque prière.",
+    "Send test notification": "Envoyer une notification de test",
+    "Prayer notification test": "Test des notifications de prière",
+    "This is a test from Mawaqit Prayer Clock.": "Ceci est un test de l’horloge de prière Mawaqit.",
+    "Test notification sent.": "Notification de test envoyée.",
+    "Could not send the test notification. Check Windows notification settings.": "Impossible d’envoyer la notification de test. Vérifiez les paramètres de notification de Windows.",
+    "Try a Windows notification without waiting for prayer time.": "Essayez une notification Windows sans attendre l’heure de la prière.",
+    "notifications.prayer-time": "C’est l’heure de la prière : {prayer}",
+    "notifications.mute": "Désactiver les notifications pour {prayer}",
+    "notifications.unmute": "Réactiver les notifications pour {prayer}"
   }
 }

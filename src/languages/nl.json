@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "nl",
-  "revision": 8,
+  "revision": 9,
   "strings": {
     "Today": "Vandaag",
     "Yesterday": "Gisteren",
@@ -284,6 +284,23 @@
     "Place the language pack here, then reload the mod.": "Plaats het taalpakket in deze map en laad de mod opnieuw.",
     "Downloading language pack update…": "Update voor taalpakket downloaden…",
     "Could not update the language pack. Try again later.": "Het taalpakket kon niet worden bijgewerkt. Probeer het later opnieuw.",
-    "The language pack is already up to date.": "Het taalpakket is al actueel."
+    "The language pack is already up to date.": "Het taalpakket is al actueel.",
+    "Grand mosque": "Grote moskee",
+    "Open hands (Du’a)": "Open handen (du’a)",
+    "Crescent and star": "Halve maan en ster",
+    "Clock": "Klok",
+    "Celestial (preview)": "Hemeliconen (voorbeeld)",
+    "Schedule icon style": "Pictogramstijl gebedstijden",
+    "Prayer notifications": "Gebedsmeldingen",
+    "Get Windows alerts at prayer time. Use the bells in the schedule to mute individual prayers.": "Ontvang Windows-meldingen op gebedstijd. Gebruik de bellen bij de gebedstijden om afzonderlijke gebeden te dempen.",
+    "Send test notification": "Testmelding verzenden",
+    "Prayer notification test": "Test van gebedsmeldingen",
+    "This is a test from Mawaqit Prayer Clock.": "Dit is een test van Mawaqit Gebedsklok.",
+    "Test notification sent.": "Testmelding verzonden.",
+    "Could not send the test notification. Check Windows notification settings.": "Kan de testmelding niet verzenden. Controleer de meldingsinstellingen van Windows.",
+    "Try a Windows notification without waiting for prayer time.": "Probeer een Windows-melding zonder op de gebedstijd te wachten.",
+    "notifications.prayer-time": "Tijd voor {prayer}",
+    "notifications.mute": "Meldingen voor {prayer} dempen",
+    "notifications.unmute": "Meldingen voor {prayer} inschakelen"
   }
 }

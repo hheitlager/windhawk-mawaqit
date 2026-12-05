@@ -4,27 +4,27 @@
     "nl": {
       "name": "Nederlands",
       "packSchema": 1,
-      "revision": 8
+      "revision": 9
     },
     "tr": {
       "name": "Türkçe",
       "packSchema": 1,
-      "revision": 1
+      "revision": 2
     },
     "fr": {
       "name": "Français",
       "packSchema": 1,
-      "revision": 1
+      "revision": 2
     },
     "de": {
       "name": "Deutsch",
       "packSchema": 1,
-      "revision": 1
+      "revision": 2
     },
     "ar": {
       "name": "العربية",
       "packSchema": 1,
-      "revision": 1
+      "revision": 2
     }
   }
 }

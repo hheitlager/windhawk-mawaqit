@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "ar",
-  "revision": 1,
+  "revision": 2,
   "strings": {
     "Today": "اليوم",
     "Yesterday": "أمس",
@@ -297,6 +297,23 @@
     "250 ms": "٢٥٠ مللي ثانية",
     "750 ms": "٧٥٠ مللي ثانية",
     "Loading...": "جارٍ التحميل…",
-    "AH": "هـ"
+    "AH": "هـ",
+    "Grand mosque": "مسجد كبير",
+    "Open hands (Du’a)": "يدان مرفوعتان للدعاء",
+    "Crescent and star": "هلال ونجمة",
+    "Clock": "ساعة",
+    "Celestial (preview)": "رموز فلكية (معاينة)",
+    "Schedule icon style": "نمط رموز جدول الصلاة",
+    "Prayer notifications": "إشعارات الصلاة",
+    "Get Windows alerts at prayer time. Use the bells in the schedule to mute individual prayers.": "تلقَّ إشعارًا من ويندوز عند دخول وقت الصلاة. استخدم رموز الأجراس في الجدول لكتم إشعار أي صلاة على حدة.",
+    "Send test notification": "إرسال إشعار تجريبي",
+    "Prayer notification test": "اختبار إشعارات الصلاة",
+    "This is a test from Mawaqit Prayer Clock.": "هذا إشعار تجريبي من ساعة مواقيت الصلاة.",
+    "Test notification sent.": "تم إرسال الإشعار التجريبي.",
+    "Could not send the test notification. Check Windows notification settings.": "تعذّر إرسال الإشعار التجريبي. تحقّق من إعدادات الإشعارات في ويندوز.",
+    "Try a Windows notification without waiting for prayer time.": "جرّب إشعار ويندوز دون انتظار وقت الصلاة.",
+    "notifications.prayer-time": "حان وقت صلاة {prayer}",
+    "notifications.mute": "كتم إشعارات صلاة {prayer}",
+    "notifications.unmute": "إلغاء كتم إشعارات صلاة {prayer}"
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "de",
-  "revision": 1,
+  "revision": 2,
   "strings": {
     "Today": "Heute",
     "Yesterday": "Gestern",
@@ -297,6 +297,23 @@
     "250 ms": "250 ms",
     "750 ms": "750 ms",
     "Loading...": "Wird geladen …",
-    "AH": "AH"
+    "AH": "AH",
+    "Grand mosque": "Große Moschee",
+    "Open hands (Du’a)": "Offene Hände (Du’a)",
+    "Crescent and star": "Mondsichel und Stern",
+    "Clock": "Uhr",
+    "Celestial (preview)": "Himmelssymbole (Vorschau)",
+    "Schedule icon style": "Symbolstil für Gebetszeiten",
+    "Prayer notifications": "Gebetsbenachrichtigungen",
+    "Get Windows alerts at prayer time. Use the bells in the schedule to mute individual prayers.": "Erhalte Windows-Benachrichtigungen zur Gebetszeit. Über die Glocken im Gebetsplan lassen sich einzelne Gebete stummschalten.",
+    "Send test notification": "Testbenachrichtigung senden",
+    "Prayer notification test": "Test der Gebetsbenachrichtigungen",
+    "This is a test from Mawaqit Prayer Clock.": "Dies ist ein Test der Mawaqit-Gebetsuhr.",
+    "Test notification sent.": "Testbenachrichtigung gesendet.",
+    "Could not send the test notification. Check Windows notification settings.": "Die Testbenachrichtigung konnte nicht gesendet werden. Prüfe die Windows-Benachrichtigungseinstellungen.",
+    "Try a Windows notification without waiting for prayer time.": "Teste eine Windows-Benachrichtigung, ohne auf die Gebetszeit zu warten.",
+    "notifications.prayer-time": "Zeit für {prayer}",
+    "notifications.mute": "Benachrichtigungen für {prayer} stummschalten",
+    "notifications.unmute": "Benachrichtigungen für {prayer} wieder einschalten"
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "tr",
-  "revision": 1,
+  "revision": 2,
   "strings": {
     "Today": "Bugün",
     "Yesterday": "Dün",
@@ -297,6 +297,23 @@
     "250 ms": "250 ms",
     "750 ms": "750 ms",
     "Loading...": "Yükleniyor…",
-    "AH": "H"
+    "AH": "H",
+    "Grand mosque": "Büyük cami",
+    "Open hands (Du’a)": "Açık eller (dua)",
+    "Crescent and star": "Hilal ve yıldız",
+    "Clock": "Saat",
+    "Celestial (preview)": "Gökyüzü simgeleri (önizleme)",
+    "Schedule icon style": "Namaz vakitleri simge stili",
+    "Prayer notifications": "Namaz bildirimleri",
+    "Get Windows alerts at prayer time. Use the bells in the schedule to mute individual prayers.": "Namaz vakti geldiğinde Windows bildirimi alın. Her namazın bildirimini ayrı ayrı kapatmak için vakit listesindeki zil simgelerini kullanın.",
+    "Send test notification": "Test bildirimi gönder",
+    "Prayer notification test": "Namaz bildirimi testi",
+    "This is a test from Mawaqit Prayer Clock.": "Bu, Mawaqit Namaz Saati’nden gelen bir test bildirimidir.",
+    "Test notification sent.": "Test bildirimi gönderildi.",
+    "Could not send the test notification. Check Windows notification settings.": "Test bildirimi gönderilemedi. Windows bildirim ayarlarını kontrol edin.",
+    "Try a Windows notification without waiting for prayer time.": "Namaz vaktini beklemeden bir Windows bildirimi deneyin.",
+    "notifications.prayer-time": "{prayer} vakti",
+    "notifications.mute": "{prayer} bildirimlerini kapat",
+    "notifications.unmute": "{prayer} bildirimlerini aç"
   }
 }
