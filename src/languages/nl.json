@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "nl",
-  "revision": 2,
+  "revision": 4,
   "strings": {
     "Today": "Vandaag",
     "Yesterday": "Gisteren",
@@ -276,6 +276,13 @@
     "Keep at least one display enabled so you can reopen Settings.": "Laat minstens één scherm ingeschakeld om Instellingen opnieuw te kunnen openen.",
     "No unsaved changes.": "Geen niet-opgeslagen wijzigingen.",
     "Could not save local settings.": "De lokale instellingen konden niet worden opgeslagen.",
-    "Could not discard draft.": "De wijzigingen konden niet worden verworpen."
+    "Could not discard draft.": "De wijzigingen konden niet worden verworpen.",
+    "Submit a translation": "Vertaling indienen",
+    "Open a GitHub draft and attach your language pack.": "Open een concept op GitHub en voeg je taalpakket als bijlage toe.",
+    "Nederlands (Download)": "Nederlands (Downloaden)",
+    "Display language · Updates available": "Weergavetaal · Updates beschikbaar",
+    "Download available language pack updates": "Download beschikbare updates voor taalpakketten",
+    "Language pack update requested.": "Update voor taalpakket aangevraagd.",
+    "Language pack updated.": "Taalpakket bijgewerkt."
   }
 }
