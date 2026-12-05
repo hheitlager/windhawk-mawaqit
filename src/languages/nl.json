@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "nl",
-  "revision": 7,
+  "revision": 8,
   "strings": {
     "Today": "Vandaag",
     "Yesterday": "Gisteren",
@@ -53,7 +53,7 @@
     "seconds": "seconden",
     "h": "u",
     " and ": " en ",
-    "Mawaqit Prayer Clock Settings": "Mawaqit Gebedsklok – Instellingen",
+    "Mawaqit Prayer Clock Settings": "Mawaqit Gebedsklok Instellingen",
     "Quick setup": "Snel instellen",
     "Taskbar pill": "Taakbalkklok",
     "Popup": "Pop-up",
