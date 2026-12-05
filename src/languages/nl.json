@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "nl",
-  "revision": 5,
+  "revision": 6,
   "strings": {
     "Today": "Vandaag",
     "Yesterday": "Gisteren",
@@ -63,10 +63,8 @@
     "Follow Windows": "Windows volgen",
     "English": "English",
     "Nederlands": "Nederlands",
-    "Save and reopen settings to switch languages. Install Dutch via Advanced > Open language folder.": "Sla op en heropen de instellingen om van taal te wisselen. Installeer Nederlands via Geavanceerd > Taalmap openen.",
     "Open language folder": "Taalmap openen",
     "Install or update a local translation pack.": "Installeer of werk een lokaal taalpakket bij.",
-    "Place nl.json here, then reload the mod.": "Plaats nl.json in deze map en laad de mod opnieuw.",
     "Could not open the language folder.": "De taalmap kon niet worden geopend.",
     "Mosque, theme and displays": "Moskee, thema en beeldschermen",
     "Clock format": "Kloknotatie",
@@ -247,7 +245,6 @@
     "Reset to theme": "Terugzetten naar thema",
     "Popup background opacity mode": "Modus voor achtergronddekking van de pop-up",
     "Unsaved changes": "Niet-opgeslagen wijzigingen",
-    "Save to switch languages. Install Dutch via Advanced > Open language folder.": "Sla op om van taal te wisselen. Installeer Nederlands via Geavanceerd > Taalmap openen.",
     "Switches between light and dark variants when the theme has both.": "Schakelt tussen lichte en donkere varianten als het thema beide heeft.",
     "Use 0 for automatic width, or set a fixed width from 190 to 400.": "Gebruik 0 voor automatische breedte of kies een vaste breedte van 190 tot 400.",
     "Only affects the taskbar time. The countdown and popup schedule stay unchanged.": "Geldt alleen voor de tijd op de taakbalk. De aftelling en de gebedstijden in de pop-up blijven gelijk.",
@@ -282,6 +279,8 @@
     "Download available language pack updates": "Download beschikbare updates voor taalpakketten",
     "Language pack update requested.": "Update voor taalpakket aangevraagd.",
     "Language pack updated.": "Taalpakket bijgewerkt.",
-    "Update available": "Update beschikbaar"
+    "Update available": "Update beschikbaar",
+    "Save to switch languages. To install a language pack manually, use Advanced > Open language folder.": "Sla op om van taal te wisselen. Installeer een taalpakket handmatig via Geavanceerd > Taalmap openen.",
+    "Place the language pack here, then reload the mod.": "Plaats het taalpakket in deze map en laad de mod opnieuw."
   }
 }
