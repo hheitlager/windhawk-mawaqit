@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "languages": {
+    "nl": {
+      "name": "Nederlands",
+      "packSchema": 1,
+      "revision": 2
+    }
+  }
+}
