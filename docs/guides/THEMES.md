@@ -1,6 +1,6 @@
 # Themes & customization
 
-Choose a ready-made look or build your own palette. This guide covers the themes and color controls planned for **v0.8.0**; v0.7.1 remains the latest public Windhawk release. The screenshots below are real v0.7.1 captures, while the palette values reflect the v0.8.0 source. Prayer times and countdowns vary with the moment the screenshots were taken.
+Choose a ready-made look or build your own palette. The older screenshot examples illustrate the themes; they do not show the current Settings window. In v0.9.0, open **Settings → Theme & colors** from the taskbar clock to preview and save overrides.
 
 ## Theme previews
 
@@ -22,9 +22,9 @@ These preview cards show the themes already represented in the repository screen
 | **Solarized Light**     | `#FDF6E3`       | `#586E75`   | `#268BD2` | `#93A1A1` | ![Solarized Light](../../screenshots/Mawaqit-Solarized-Light.png)              |
 | **Windows / System**    | Windows accent  | White       | White     | White     | ![Windows / System](../../screenshots/Mawaqit-Windows-System-Default-v071.png) |
 
-## More palettes in v0.8.0
+## Additional palettes
 
-v0.8.0 offers **26 predefined themes** plus **Custom**. The following themes have no updated screenshot card yet, so their pill palettes are shown directly for comparison. Monochrome follows Windows light/dark appearance when automatic theme switching is enabled.
+The mod offers **26 predefined themes** plus **Custom**. The following themes have no updated screenshot card yet, so their pill palettes are shown directly for comparison. Monochrome follows Windows light/dark appearance when automatic theme switching is enabled.
 
 | Theme | Pill background | Prayer text | Countdown | Separator |
 |---|---|---|---|---|
