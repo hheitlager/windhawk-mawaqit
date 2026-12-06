@@ -15,69 +15,66 @@
 /*
 
 # Mawaqit Prayer Clock
-Bring your mosque’s prayer times to the **Windows 11 taskbar** with a live countdown, a prayer schedule popup, and customizable themes. An unofficial [Windhawk](https://windhawk.net/) mod.
 
-## At a glance
-- Next prayer, scheduled time, and live countdown on your taskbar
-- Dedicated Settings window with live previews, local saving, and diagnostics.
-- Browse yesterday, today, and tomorrow in the prayer schedule, with Gregorian and Hijri dates and a local prayer tracker.
-- Optional Windows prayer notifications with per-prayer mute controls and an Advanced test button.
-- Downloadable Arabic, Dutch, French, German, and Turkish translations, with English built in.
-- More pill and schedule icons, independent next-prayer time visibility, and new popup animations and footer countdown formats.
-- **26 predefined themes** plus a Custom theme, with independent pill and popup color overrides
-- Six taskbar positions and primary/secondary monitor controls
-- 12-hour or 24-hour prayer times, optional AM/PM, and optional Hijri date
-- Floating or taskbar-attached pill and popup layouts, with configurable typography and materials
-- Mawaqit schedule retrieval with local caching
+## Bring your daily prayer times to the Windows 11 taskbar.
+See the next prayer and a live countdown, then click the clock to open the prayer schedule.
+
+## Features
+- Browse yesterday, today, and tomorrow, with Gregorian and Hijri dates and mosque-published Iqamah times where available.
+- Mark prayers as completed locally. The clock can show **Now** and an optional **Time passed** reminder for an unmarked prayer.
+- Enable optional Windows prayer notifications and mute individual prayers from the schedule. Notifications are off by default.
+- Customize colors, icons, popup animations, and placement on primary and secondary taskbars.
+- Use English or download Arabic, Dutch, French, German, or Turkish for the mod’s interface.
 
 ## Screenshots
 Choose a style that matches your Windows desktop.
 
-| Windows / System | Traditional Islamic |
+| Windows / System | Catppuccin Mocha |
 |:---:|:---:|
-| ![Windows](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/Mawaqit-Windows-System-Default-v071.png) | ![Traditional](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/Mawaqit-Traditional-Islamic-v071.png) |
+| ![Windows](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/Mawaqit-Windows-System-Default-v090.png) | ![Catppuccin](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/Mawaqit-Catppuccin-Mocha-v090.png) |
 
-| Catppuccin Mocha | Emberveil |
+| Prayer Tracker | Custom Settings Window |
 |:---:|:---:|
-| ![Catppuccin](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/Mawaqit-Catppuccin-Mocha-v071.png) | ![Emberveil](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/Mawaqit-Emberveil-v071.png) |
-
-The screenshots currently in this repository show v0.7.1. They illustrate the themes and placement, rather than the current Settings window.
-
-## Getting started
-1. Install [Windhawk](https://windhawk.net/) and find **Mawaqit Prayer Clock** in its mod catalog.
-2. Enable the mod. In v0.9.0, right-click the taskbar clock and choose **Settings**. If the clock is not visible yet, use Windhawk’s mod **Settings** tab.
-3. **Find your mosque.** Visit [Mawaqit](https://mawaqit.net/) if you already know its page, or [search Google for a Mawaqit mosque near you](https://www.google.com/search?q=mawaqit+mosque+near+me). Open the mosque’s Mawaqit page and copy its full URL or mosque ID (the last part of the URL) into the mod’s **Mosque** setting.
-
-![Where to find the mosque ID](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/Mawaqit-Mosque-Identifier.png)
-
-4. Pick a theme and preferred taskbar position. You're ready!
-
-## Make it yours
-See the **[Theme Gallery & Customization Guide](https://github.com/hheitlager/windhawk-mawaqit/tree/main/docs/guides/THEMES.md)** for the theme list, color roles, and override examples. See the **[Configuration Reference](CONFIGURATION.md)** for every setting and default.
+| ![Catppuccin](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/Mawaqit-Tracker-and-Bells-v090.gif) | ![Emberveil](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/Mawaqit-Custom-Settings-v090.gif) |
 
 ## Desktop Integration
 See how Mawaqit Prayer Clock looks on a customized Windows 11 desktop.
 
-![Desktop integration](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/My-Desktop-v071.png)
+![Desktop](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/My-Desktop-v090.png)
+
+## Getting Started
+**1. Find your mosque**
+Open your mosque’s page on [Mawaqit](https://mawaqit.net/) or [Google search for a Mawaqit mosque near you](https://www.google.com/search?q=mawaqit+mosque+near+me) and copy its full URL or mosque ID.
+
+![Where to find the mosque ID](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/Mawaqit-Mosque-Identifier.png)
+
+**2. Configure your mosque**
+Right-click the taskbar clock, choose **Settings**, and enter the mosque in **Quick setup**. If the clock is not visible yet, use the mod’s **Settings** tab in Windhawk.
+
+**3. Make it yours**
+Choose your theme, position, and display language, then **Save locally**.
+
+**You're ready!**
+
+## Good to Know
+- **Windows 11 only.** Supports primary and secondary monitors.
+- **Internet access.** The mod connects to Mawaqit to retrieve your mosque's published prayer times and stores a local copy for reuse.
+- **No account required.** Simply select your mosque.
+- **Mosque-specific schedules.** Prayer times reflect the schedule and adjustments published by your selected mosque.
 
 ## Upgrading
 Settings keys and defaults are retained from v0.8.0. If you are upgrading from v0.7.1, back up your settings first: the v0.8.0 redesign retained the mosque identifier, selected theme, and taskbar position. Reapply your other preferences manually.
 
-## Guides & project information
-| Guide | What you'll find |
-|---|---|
-| [Themes](https://github.com/hheitlager/windhawk-mawaqit/tree/main/docs/guides/THEMES.md) | Theme list, color roles, and custom overrides |
-| [Configuration](https://github.com/hheitlager/windhawk-mawaqit/tree/main/docs/guides/CONFIGURATION.md) | Settings, valid values, and defaults |
-| [Troubleshooting](https://github.com/hheitlager/windhawk-mawaqit/tree/main/docs/guides/TROUBLESHOOTING.md) | Common issues and diagnostics |
-| [Changelog](https://github.com/hheitlager/windhawk-mawaqit/tree/main/docs/releases/CHANGELOG.md) | Released and candidate milestones |
-| [Release notes](https://github.com/hheitlager/windhawk-mawaqit/tree/main/docs/releases/RELEASE_NOTES.md) | Detailed release information and upgrade notes |
-| [Development](https://github.com/hheitlager/windhawk-mawaqit/tree/main/docs/development/DEVELOPMENT.md) | Source versions, testing, and contributing |
-| [Roadmap](https://github.com/hheitlager/windhawk-mawaqit/tree/main/docs/planning/ROADMAP.md) | Current milestone and planned work |
+## Credits and Acknowledgements
+- Mawaqit Prayer Clock is an independent, open-source community project built for [Windhawk](https://windhawk.net).
+- Special thanks to the Windhawk community and the developers whose work helped inspire this mod, including the contributors to [Taskbar Folder Menus](https://github.com/ramensoftware/windhawk-mods/blob/main/mods/taskbar-folder-menus.wh.cpp).
+- Additional acknowledgements and third-party license information can be found in the project's [GitHub repository](https://github.com/hheitlager/windhawk-mawaqit).
 
-## Compatibility
-Windows 11 with Windhawk (2.0+ recommended). Internet access to `mawaqit.net` is needed to retrieve schedules; the mod uses a local cache when available. Windows taskbar internals may change across builds, and other taskbar mods may affect positioning.
-The mod also contacts GitHub over HTTPS to check the language catalog and download selected packs. Settings overrides and tracker marks are stored locally. No account is required.
-This is an independent, unofficial community project, **not affiliated with or endorsed by Mawaqit**. Verify important prayer times with your mosque. Licensed under [MIT](LICENSE).
+## License
+MIT License.
+
+## Disclaimer
+This is an unofficial community project and is not affiliated with or endorsed by Mawaqit.
 
 */
 // ==/WindhawkModReadme==

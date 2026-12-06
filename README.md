@@ -6,12 +6,16 @@ Bring your mosque’s prayer times to the **Windows 11 taskbar** with a live cou
 >
 > **Before upgrading from v0.7.1:** back up your current settings. The new settings structure resets existing appearance, layout, popup, display, and custom-color choices to v0.8.0 defaults. Your **mosque identifier, selected theme, and taskbar position** are preserved. The release does not include the optional PowerShell migration helper; reapply other settings manually.
 
-| Windows / System | Traditional Islamic |
-|:---:|:---:|
-| ![Windows theme](screenshots/Mawaqit-Windows-System-Default-v071.png) | ![Traditional Islamic](screenshots/Mawaqit-Traditional-Islamic-v071.png) |
-| Catppuccin Mocha | Emberveil |
-| ![Catppuccin](screenshots/Mawaqit-Catppuccin-Mocha-v071.png) | ![Emberveil](screenshots/Mawaqit-Emberveil-v071.png) |
+## Screenshots
+Choose a style that matches your Windows desktop.
 
+| Windows / System | Catppuccin Mocha |
+|:---:|:---:|
+| ![Windows](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/Mawaqit-Windows-System-Default-v090.png) | ![Catppuccin](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/Mawaqit-Catppuccin-Mocha-v090.png) |
+
+|                                                          Prayer Tracker                                                          |                                                    Custom Settings Window                                                     |
+| :------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------: |
+| ![Catppuccin](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/Mawaqit-Tracker-and-Bells-v090.gif) | ![Emberveil](https://raw.githubusercontent.com/hheitlager/windhawk-mawaqit/main/screenshots/Mawaqit-Custom-Settings-v090.gif) |
 ## At a glance
 
 - Next prayer, scheduled time, and live countdown on your taskbar
@@ -40,7 +44,7 @@ Bring your mosque’s prayer times to the **Windows 11 taskbar** with a live cou
 
 See the **[Theme Gallery & Customization Guide](docs/guides/THEMES.md)** for the theme list, color roles, and override examples. See the **[Configuration Reference](CONFIGURATION.md)** for every setting and default.
 
-![Desktop integration](screenshots/My-Desktop-v071.png)
+![Desktop integration](screenshots/My-Desktop-v090.png)
 
 The screenshots currently in this repository show v0.7.1. They illustrate the themes and placement, rather than the current Settings window.
 
