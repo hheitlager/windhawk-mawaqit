@@ -143,7 +143,7 @@ This is an unofficial community project and is not affiliated with or endorsed b
     - ar: العربية
   - LanguageNotifications: false
     $name: Language pack notifications
-    $description: 'Notify when new languages are added or the active translation has an update. (Default: Off)'
+    $description: 'Notify when new languages are added or an installed translation has an update. (Default: Off)'
   - TimeFormat: 24h
     $name: Time format
     $options:
@@ -2097,11 +2097,20 @@ static std::wstring activeLocale;
 static int activeRevision{};
 static std::atomic<HANDLE> downloadEvent{nullptr};
 static std::atomic<unsigned> languageRequests{0};
-static constexpr unsigned kCheckLanguage = 1, kInstallMissingLanguage = 2, kUpdateLanguage = 4, kRefreshCatalog = 8;
+static constexpr unsigned kCheckLanguage = 1, kInstallMissingLanguage = 2, kUpdateLanguage = 4, kRefreshCatalog = 8, kManualCatalog = 16;
 static std::atomic<bool> notifyLanguageChanges{false};
 static std::atomic<int> catalogRefreshHours{168};
 static ULONGLONG lastIndexAttempt{}; // Worker thread only.
-static constexpr ULONGLONG kMinIndexRetryMs = 1ULL * 60 * 60 * 1000;
+static bool ShouldCheckCatalog(unsigned request, bool haveBaseline, bool due,
+                               ULONGLONG now, ULONGLONG lastAttempt)
+{
+    const bool manual = (request & kManualCatalog) != 0;
+    const bool onOpen = (request & kCheckLanguage) != 0;
+    const bool scheduled = (request & kRefreshCatalog) && due;
+    const ULONGLONG cooldown = manual ? 30000ULL : 300000ULL;
+    return (manual || onOpen || scheduled || !haveBaseline) &&
+           (!lastAttempt || now - lastAttempt >= cooldown);
+}
 static constexpr size_t kPackLimit = 128 * 1024;
 enum class UpdateResult : unsigned { StatusOnly, Installed, NoUpdate, Failed };
 
@@ -2356,10 +2365,10 @@ static Catalog ReadCatalog(const std::wstring &folder, unsigned request, bool &r
     constexpr ULONGLONG kCadenceSlack = 600000000ULL;
     const bool due = !lastIndexSuccess || wallNow < lastIndexSuccess ||
                      wallNow - lastIndexSuccess >= cadence - kCadenceSlack;
-    if ((!haveBaseline || ((request & kRefreshCatalog) && due)) &&
-        (!lastIndexAttempt || now - lastIndexAttempt >= kMinIndexRetryMs))
+    if (ShouldCheckCatalog(request, haveBaseline, due, now, lastIndexAttempt))
     {
         lastIndexAttempt = now;
+        Wh_Log(L"[Mawaqit][Language] Checking language catalog (request=%u)", request);
         try
         {
             auto bytes = NativeUpdater::fetch(L"/hheitlager/windhawk-mawaqit/main/src/languages/index.json",
@@ -2474,8 +2483,8 @@ static bool InstallPack(const std::wstring &folder, Language &language)
     return true;
 }
 
-static std::pair<UpdateResult, bool> ProcessRequests(unsigned request, std::wstring &noticeKey, int &noticeRevision,
-                                                       bool &newLanguage, bool &packUpdate)
+static std::pair<UpdateResult, bool> ProcessRequests(unsigned request, std::vector<std::pair<std::wstring, int>> &packNotices,
+                                                       bool &newLanguage)
 {
     const auto folder = PackFolder();
     if (folder.empty()) return {UpdateResult::Failed, false};
@@ -2488,18 +2497,6 @@ static std::pair<UpdateResult, bool> ProcessRequests(unsigned request, std::wstr
     }
 
     if (!refreshed || !notifyLanguageChanges.load()) newLanguage = false;
-    if (refreshed && notifyLanguageChanges.load())
-    {
-        const auto active = catalog.find(selected);
-        if (active != catalog.end() && active->second.localRevision > 0 &&
-            active->second.remoteRevision > active->second.localRevision)
-        {
-            noticeKey = L"LanguageUpdateNotice-" + selected;
-            noticeRevision = active->second.remoteRevision;
-            packUpdate = noticeRevision > Wh_GetIntValue(noticeKey.c_str(), 0);
-        }
-    }
-
     bool installed = false, failed = false;
     for (auto &[code, info] : catalog)
     {
@@ -2512,12 +2509,14 @@ static std::pair<UpdateResult, bool> ProcessRequests(unsigned request, std::wstr
             Wh_Log(L"[Mawaqit][Language] Could not update %ls; keeping the local copy", code.c_str());
         }
     }
-    if (packUpdate)
-    {
-        const auto active = catalog.find(selected);
-        if (active == catalog.end() || active->second.localRevision >= noticeRevision)
-            packUpdate = false;
-    }
+    if (refreshed && notifyLanguageChanges.load())
+        for (const auto &[code, info] : catalog)
+        {
+            if (!info.localRevision || info.remoteRevision <= info.localRevision) continue;
+            const auto key = L"LanguageUpdateNotice-" + code;
+            if (info.remoteRevision > Wh_GetIntValue(key.c_str(), 0))
+                packNotices.emplace_back(key, info.remoteRevision);
+        }
     const std::lock_guard guard(lock);
     const bool changed = choices != catalog;
     choices.swap(catalog);
@@ -8117,6 +8116,7 @@ static bool RequestPrayerTimesRefresh()
 {
     if (g_stopping.load() || !g_refreshEvent || !SetEvent(g_refreshEvent))
         return false;
+    localization::QueueDownload(localization::kManualCatalog | localization::kInstallMissingLanguage);
     Wh_Log(L"[Mawaqit] Manual prayer schedule refresh requested");
     return true;
 }
@@ -9555,11 +9555,10 @@ static DWORD WINAPI LanguageWorker(void *)
         if (!request) continue;
         try
         {
-            std::wstring noticeKey;
-            int noticeRevision = 0;
-            bool newLanguage = false, packUpdate = false;
-            const auto [result, changed] = localization::ProcessRequests(
-                request, noticeKey, noticeRevision, newLanguage, packUpdate);
+            std::vector<std::pair<std::wstring, int>> packNotices;
+            bool newLanguage = false;
+            const auto [result, changed] = localization::ProcessRequests(request, packNotices, newLanguage);
+            const bool packUpdate = !packNotices.empty();
             if (!g_stopping.load() && (changed || result != localization::UpdateResult::StatusOnly))
                 native_settings::NotifyLanguageUpdate(result);
             if (!g_stopping.load() && localization::notifyLanguageChanges.load() &&
@@ -9572,8 +9571,9 @@ static DWORD WINAPI LanguageWorker(void *)
                     : newLanguage ? L"New languages are available." : L"A translation update is available.";
                 if (SendPrayerToast(localization::Text(L"Mawaqit language packs"),
                     localization::Text(message) + L" " +
-                    localization::Text(L"Open Quick setup → Display language to see what’s available.")) && packUpdate)
-                    Wh_SetIntValue(noticeKey.c_str(), noticeRevision);
+                    localization::Text(L"Open Quick setup → Display language to see what’s available.")))
+                    for (const auto &[key, revision] : packNotices)
+                        Wh_SetIntValue(key.c_str(), revision);
             }
 
         }
@@ -9602,7 +9602,7 @@ static DWORD WINAPI StartWorker(void *)
                 Wh_Log(L"[Mawaqit] Taskbar ownership detected; starting workers");
                 if (!g_stopping.load())
                 {
-                    localization::languageRequests.fetch_or(localization::kRefreshCatalog |
+                    localization::languageRequests.fetch_or(localization::kCheckLanguage |
                         localization::kInstallMissingLanguage);
                     if (auto event = CreateEventW(nullptr, FALSE, FALSE, nullptr))
                     {
@@ -10834,7 +10834,7 @@ static bool CopyDiagnostics()
 
 static PCWSTR SettingHelp(std::wstring_view key)
 {
-    if(key==L"General.LanguageNotifications")return L"Get a Windows notification for new languages or updates to your active translation.";
+    if(key==L"General.LanguageNotifications")return L"Get a Windows notification for new languages or updates to installed translations.";
     if(key==L"General.DisplayLanguage")return L"Save to switch languages. To install a language pack manually, use Advanced > Open language folder.";
     if(key==L"General.AutomaticTheme")return L"Switches between light and dark variants when the theme has both.";
     if(key==L"TaskbarPill.Layout.Width")return L"Use 0 for automatic width, or set a fixed width from 190 to 400.";
@@ -11075,8 +11075,9 @@ struct SettingsView {
             auto addPack=[&](const std::wstring& code, const std::wstring& label,
                              const localization::Language* info){
                 codes.push_back(code);
-                labels.push_back(label + (info && !info->localRevision && info->remoteRevision
-                    ? L" (Download)" : L""));
+                const auto suffix = !info || info->remoteRevision <= info->localRevision ? L"" :
+                                    info->localRevision ? L" (Update)" : L" (Download)";
+                labels.push_back(label + suffix);
             };
             for(const auto& option:f.options){
                 const auto it=catalog.find(option.value);
