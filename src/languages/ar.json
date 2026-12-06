@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "ar",
-  "revision": 2,
+  "revision": 3,
   "strings": {
     "Today": "اليوم",
     "Yesterday": "أمس",
@@ -186,7 +186,7 @@
     "Start after Now ends. Use 0 for Off.": "تبدأ بعد انتهاء «الآن». استخدم ٠ للإيقاف.",
     "Use 0 to keep the popup open until it is dismissed.": "استخدم ٠ لإبقاء النافذة مفتوحة حتى تغلقها.",
     "Follow the taskbar pill opacity or set a separate value.": "اتبع عتامة ساعة شريط المهام أو عيّن قيمة مستقلة.",
-    "How often to refresh the prayer schedule, in hours.": "عدد الساعات بين تحديثات مواقيت الصلاة.",
+    "How often to refresh the prayer schedule, in hours.": "الفاصل بالساعات بين تحديث مواقيت الصلاة والتحقّق من اللغات المتوفرة.",
     "No delay": "بلا تأخير",
     "500 ms (Default)": "٥٠٠ مللي ثانية (افتراضي)",
     "5 seconds (Default)": "٥ ثوانٍ (افتراضي)",
@@ -314,6 +314,16 @@
     "Try a Windows notification without waiting for prayer time.": "جرّب إشعار ويندوز دون انتظار وقت الصلاة.",
     "notifications.prayer-time": "حان وقت صلاة {prayer}",
     "notifications.mute": "كتم إشعارات صلاة {prayer}",
-    "notifications.unmute": "إلغاء كتم إشعارات صلاة {prayer}"
+    "notifications.unmute": "إلغاء كتم إشعارات صلاة {prayer}",
+    "Local settings": "الإعدادات المحلية",
+    "Languages": "اللغات",
+    "Help & diagnostics": "المساعدة والتشخيص",
+    "Language pack notifications": "إشعارات حزم اللغات",
+    "Get a Windows notification for new languages or updates to your active translation.": "تلقَّ إشعارًا من ويندوز عند إضافة لغات جديدة أو توفر تحديث للترجمة التي تستخدمها.",
+    "Mawaqit language packs": "حزم لغات مواقيت",
+    "New languages and a translation update are available.": "تتوفر لغات جديدة وتحديث للترجمة.",
+    "New languages are available.": "تتوفر لغات جديدة.",
+    "A translation update is available.": "يتوفر تحديث للترجمة.",
+    "Open Quick setup → Display language to see what’s available.": "افتح الإعداد السريع ← لغة العرض للاطّلاع على اللغات والتحديثات المتوفرة."
   }
 }

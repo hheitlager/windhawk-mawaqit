@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "tr",
-  "revision": 2,
+  "revision": 3,
   "strings": {
     "Today": "Bugün",
     "Yesterday": "Dün",
@@ -186,7 +186,7 @@
     "Start after Now ends. Use 0 for Off.": "“Şimdi” bitince başlar. Kapatmak için 0 girin.",
     "Use 0 to keep the popup open until it is dismissed.": "Pencereyi siz kapatana kadar açık tutmak için 0 girin.",
     "Follow the taskbar pill opacity or set a separate value.": "Görev çubuğu saatinin opaklığını izleyin veya ayrı bir değer belirleyin.",
-    "How often to refresh the prayer schedule, in hours.": "Namaz vakitlerinin kaç saatte bir yenileneceğini belirler.",
+    "How often to refresh the prayer schedule, in hours.": "Namaz vakitlerinin ve kullanılabilir diller listesinin kaç saatte bir kontrol edileceği.",
     "No delay": "Gecikme yok",
     "500 ms (Default)": "500 ms (varsayılan)",
     "5 seconds (Default)": "5 saniye (varsayılan)",
@@ -314,6 +314,16 @@
     "Try a Windows notification without waiting for prayer time.": "Namaz vaktini beklemeden bir Windows bildirimi deneyin.",
     "notifications.prayer-time": "{prayer} vakti",
     "notifications.mute": "{prayer} bildirimlerini kapat",
-    "notifications.unmute": "{prayer} bildirimlerini aç"
+    "notifications.unmute": "{prayer} bildirimlerini aç",
+    "Local settings": "Yerel ayarlar",
+    "Languages": "Diller",
+    "Help & diagnostics": "Yardım ve tanılama",
+    "Language pack notifications": "Dil paketi bildirimleri",
+    "Get a Windows notification for new languages or updates to your active translation.": "Yeni diller eklendiğinde veya kullandığınız çeviri güncellendiğinde Windows bildirimi alın.",
+    "Mawaqit language packs": "Mawaqit dil paketleri",
+    "New languages and a translation update are available.": "Yeni diller ve bir çeviri güncellemesi mevcut.",
+    "New languages are available.": "Yeni diller mevcut.",
+    "A translation update is available.": "Bir çeviri güncellemesi mevcut.",
+    "Open Quick setup → Display language to see what’s available.": "Nelerin mevcut olduğunu görmek için Hızlı kurulum → Görüntüleme dili bölümünü açın."
   }
 }

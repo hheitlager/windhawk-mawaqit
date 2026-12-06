@@ -141,6 +141,9 @@ This is an unofficial community project and is not affiliated with or endorsed b
     - fr: Français
     - de: Deutsch
     - ar: العربية
+  - LanguageNotifications: false
+    $name: Language pack notifications
+    $description: 'Notify when new languages are added or the active translation has an update. (Default: Off)'
   - TimeFormat: 24h
     $name: Time format
     $options:
@@ -2094,9 +2097,11 @@ static std::wstring activeLocale;
 static int activeRevision{};
 static std::atomic<HANDLE> downloadEvent{nullptr};
 static std::atomic<unsigned> languageRequests{0};
-static constexpr unsigned kCheckLanguage = 1, kInstallMissingLanguage = 2, kUpdateLanguage = 4;
+static constexpr unsigned kCheckLanguage = 1, kInstallMissingLanguage = 2, kUpdateLanguage = 4, kRefreshCatalog = 8;
+static std::atomic<bool> notifyLanguageChanges{false};
+static std::atomic<int> catalogRefreshHours{168};
 static ULONGLONG lastIndexAttempt{}; // Worker thread only.
-static constexpr ULONGLONG kIndexCheckIntervalMs = 6ULL * 60 * 60 * 1000;
+static constexpr ULONGLONG kMinIndexRetryMs = 1ULL * 60 * 60 * 1000;
 static constexpr size_t kPackLimit = 128 * 1024;
 enum class UpdateResult : unsigned { StatusOnly, Installed, NoUpdate, Failed };
 
@@ -2317,18 +2322,65 @@ static void Load(std::wstring_view selected)
     if (changed && PackCode(code) && !pack.revision) QueueDownload();
 }
 
-static Catalog ReadCatalog(const std::wstring &folder)
+static Catalog ReadCatalog(const std::wstring &folder, unsigned request, bool &refreshed,
+                           bool &newLanguage)
 {
     static Catalog remote; // Worker thread only.
+    static bool loaded = false, haveBaseline = false;
+    static ULONGLONG lastIndexSuccess{};
+    const auto cache = folder + L"\\catalog-cache-v1.json";
+    if (!loaded)
+    {
+        loaded = true;
+        try
+        {
+            auto bytes = ReadLocalFile(cache, 32 * 1024);
+            if (!bytes.empty())
+            {
+                remote = ParseIndex(bytes);
+                haveBaseline = true;
+                WIN32_FILE_ATTRIBUTE_DATA attrs{};
+                if (GetFileAttributesExW(cache.c_str(), GetFileExInfoStandard, &attrs))
+                    lastIndexSuccess = (static_cast<ULONGLONG>(attrs.ftLastWriteTime.dwHighDateTime) << 32)
+                                       | attrs.ftLastWriteTime.dwLowDateTime;
+            }
+        }
+        catch (...) {}
+    }
     const auto now = GetTickCount64();
-    if (!lastIndexAttempt || now - lastIndexAttempt >= kIndexCheckIntervalMs)
+    FILETIME wallTime{};
+    GetSystemTimeAsFileTime(&wallTime);
+    const auto wallNow = (static_cast<ULONGLONG>(wallTime.dwHighDateTime) << 32) | wallTime.dwLowDateTime;
+    const auto cadence = static_cast<ULONGLONG>(catalogRefreshHours.load()) * 36000000000ULL;
+    // Schedule and catalog downloads finish independently; allow small drift.
+    constexpr ULONGLONG kCadenceSlack = 600000000ULL;
+    const bool due = !lastIndexSuccess || wallNow < lastIndexSuccess ||
+                     wallNow - lastIndexSuccess >= cadence - kCadenceSlack;
+    if ((!haveBaseline || ((request & kRefreshCatalog) && due)) &&
+        (!lastIndexAttempt || now - lastIndexAttempt >= kMinIndexRetryMs))
     {
         lastIndexAttempt = now;
         try
         {
             auto bytes = NativeUpdater::fetch(L"/hheitlager/windhawk-mawaqit/main/src/languages/index.json",
                                               L"raw.githubusercontent.com", 32 * 1024);
-            remote = ParseIndex(bytes);
+            auto next = ParseIndex(bytes);
+            if (haveBaseline)
+                for (const auto &[code, info] : next)
+                    if (!remote.contains(code)) { newLanguage = true; break; }
+            remote.swap(next);
+            haveBaseline = true;
+            refreshed = true;
+            lastIndexSuccess = wallNow;
+            const auto temp = cache + L".tmp";
+            const auto base = CacheDir();
+            if (!base.empty()) CreateDirectoryW(base.c_str(), nullptr);
+            CreateDirectoryW(folder.c_str(), nullptr);
+            std::ofstream out(temp.c_str(), std::ios::binary | std::ios::trunc);
+            out.write(bytes.data(), bytes.size());
+            out.close();
+            if (!out || !MoveFileExW(temp.c_str(), cache.c_str(), MOVEFILE_REPLACE_EXISTING))
+                DeleteFileW(temp.c_str());
         }
         catch (...) { Wh_Log(L"[Mawaqit][Language] Could not check language index"); }
     }
@@ -2422,15 +2474,30 @@ static bool InstallPack(const std::wstring &folder, Language &language)
     return true;
 }
 
-static std::pair<UpdateResult, bool> ProcessRequests(unsigned request)
+static std::pair<UpdateResult, bool> ProcessRequests(unsigned request, std::wstring &noticeKey, int &noticeRevision,
+                                                       bool &newLanguage, bool &packUpdate)
 {
     const auto folder = PackFolder();
     if (folder.empty()) return {UpdateResult::Failed, false};
-    auto catalog = ReadCatalog(folder);
+    bool refreshed = false;
+    auto catalog = ReadCatalog(folder, request, refreshed, newLanguage);
     std::wstring selected;
     {
         const std::lock_guard guard(lock);
         selected = activeLocale;
+    }
+
+    if (!refreshed || !notifyLanguageChanges.load()) newLanguage = false;
+    if (refreshed && notifyLanguageChanges.load())
+    {
+        const auto active = catalog.find(selected);
+        if (active != catalog.end() && active->second.localRevision > 0 &&
+            active->second.remoteRevision > active->second.localRevision)
+        {
+            noticeKey = L"LanguageUpdateNotice-" + selected;
+            noticeRevision = active->second.remoteRevision;
+            packUpdate = noticeRevision > Wh_GetIntValue(noticeKey.c_str(), 0);
+        }
     }
 
     bool installed = false, failed = false;
@@ -2444,6 +2511,12 @@ static std::pair<UpdateResult, bool> ProcessRequests(unsigned request)
             failed = true;
             Wh_Log(L"[Mawaqit][Language] Could not update %ls; keeping the local copy", code.c_str());
         }
+    }
+    if (packUpdate)
+    {
+        const auto active = catalog.find(selected);
+        if (active == catalog.end() || active->second.localRevision >= noticeRevision)
+            packUpdate = false;
     }
     const std::lock_guard guard(lock);
     const bool changed = choices != catalog;
@@ -9482,9 +9555,27 @@ static DWORD WINAPI LanguageWorker(void *)
         if (!request) continue;
         try
         {
-            const auto [result, changed] = localization::ProcessRequests(request);
+            std::wstring noticeKey;
+            int noticeRevision = 0;
+            bool newLanguage = false, packUpdate = false;
+            const auto [result, changed] = localization::ProcessRequests(
+                request, noticeKey, noticeRevision, newLanguage, packUpdate);
             if (!g_stopping.load() && (changed || result != localization::UpdateResult::StatusOnly))
                 native_settings::NotifyLanguageUpdate(result);
+            if (!g_stopping.load() && localization::notifyLanguageChanges.load() &&
+                (newLanguage || packUpdate))
+            {
+                winrt::init_apartment(winrt::apartment_type::multi_threaded);
+                struct ApartmentScope { ~ApartmentScope() { winrt::uninit_apartment(); } } apartment;
+                const auto message = newLanguage && packUpdate
+                    ? L"New languages and a translation update are available."
+                    : newLanguage ? L"New languages are available." : L"A translation update is available.";
+                if (SendPrayerToast(localization::Text(L"Mawaqit language packs"),
+                    localization::Text(message) + L" " +
+                    localization::Text(L"Open Quick setup → Display language to see what’s available.")) && packUpdate)
+                    Wh_SetIntValue(noticeKey.c_str(), noticeRevision);
+            }
+
         }
         catch (...)
         {
@@ -9511,7 +9602,7 @@ static DWORD WINAPI StartWorker(void *)
                 Wh_Log(L"[Mawaqit] Taskbar ownership detected; starting workers");
                 if (!g_stopping.load())
                 {
-                    localization::languageRequests.fetch_or(localization::kCheckLanguage |
+                    localization::languageRequests.fetch_or(localization::kRefreshCatalog |
                         localization::kInstallMissingLanguage);
                     if (auto event = CreateEventW(nullptr, FALSE, FALSE, nullptr))
                     {
@@ -9973,6 +10064,8 @@ static DWORD WINAPI ScheduleWorker(void *)
         hours = g_refreshHours;
         const auto generation = g_scheduleConfigGeneration.load(std::memory_order_acquire);
         ReleaseSRWLockShared(&g_settingsLock);
+        localization::catalogRefreshHours.store(hours);
+        localization::QueueDownload(localization::kRefreshCatalog | localization::kInstallMissingLanguage);
         Wh_Log(L"[Mawaqit] Refresh started: mosque=%s interval=%d hours", mosque.c_str(), hours);
         bool ok = false;
         try
@@ -10030,7 +10123,8 @@ static const std::vector<Page> pages = {
     }},
     {L"Clock format", {
         {L"General.DisplayLanguage",L"Display language",L"system",0,
-            {{L"system",L"Follow Windows"},{L"en",L"English"},{L"nl",L"Nederlands"},{L"tr",L"Türkçe"},{L"fr",L"Français"},{L"de",L"Deutsch"},{L"ar",L"العربية"}}},
+            {{L"system",L"Follow Windows"},{L"en",L"English"}}},
+        {L"General.LanguageNotifications",L"Language pack notifications",L"0",1,{}},
         {L"General.TimeFormat",L"Time format",L"24h",0,{{L"24h",L"24-hour"},{L"12h",L"12-hour"}}},
         {L"General.ShowAmPm",L"Show AM/PM",L"1",1,{}},
     }},
@@ -10740,6 +10834,7 @@ static bool CopyDiagnostics()
 
 static PCWSTR SettingHelp(std::wstring_view key)
 {
+    if(key==L"General.LanguageNotifications")return L"Get a Windows notification for new languages or updates to your active translation.";
     if(key==L"General.DisplayLanguage")return L"Save to switch languages. To install a language pack manually, use Advanced > Open language folder.";
     if(key==L"General.AutomaticTheme")return L"Switches between light and dark variants when the theme has both.";
     if(key==L"TaskbarPill.Layout.Width")return L"Use 0 for automatic width, or set a fixed width from 190 to 400.";
@@ -10858,7 +10953,7 @@ struct SettingsView {
         const bool hasDisplay=draft.at(L"TaskbarPill.Monitors.ShowPrimaryMonitor")==L"1"||
                               draft.at(L"TaskbarPill.Monitors.ShowSecondaryMonitors")==L"1";
         for(const auto& [key,v]:draft){
-            if(v==initial.at(key)||!Valid(*Find(key),v)||key==L"General.DisplayLanguage")continue;
+            if(v==initial.at(key)||!Valid(*Find(key),v)||key==L"General.DisplayLanguage"||key==L"General.LanguageNotifications")continue;
             if(!hasDisplay&&std::wstring_view(key).starts_with(L"TaskbarPill.Monitors."))continue;
             next.emplace(key,v);
         }
@@ -11401,7 +11496,6 @@ struct SettingsView {
                 status.Text(localization::Text(localization::OpenPackFolder()
                     ? L"Place the language pack here, then reload the mod." : L"Could not open the language folder."));
             });
-            AddActionRow(dataRows,L"Install or update a local translation pack.",languages);
             refresh.Content(winrt::box_value(winrt::hstring{localization::Text(L"Refresh prayer times")}));
             refresh.Click([this](auto const&,auto const&){
                 status.Text(localization::Text(RequestPrayerTimesRefresh()?L"Prayer times refresh requested.":L"Could not request a refresh."));
@@ -11423,14 +11517,30 @@ struct SettingsView {
                 }catch(...){status.Text(localization::Text(L"Could not reset settings."));}
             });
             AddActionRow(dataRows,L"Fetch the latest schedule now using your active mosque.",refresh);
-            AddActionRow(dataRows,L"Copy the settings as JSON, then paste them into the mod’s Advanced page in Windhawk.",copy);
-            AddActionRow(dataRows,L"Clear local overrides and return to Windhawk settings.",reset);
-            auto heading=Text(L"Help & feedback",14,true);
-            heading.Margin({2,20,0,8});
-            page.Children().Append(heading);
-            auto helpCard=MakeCard();
-            wuxc::StackPanel helpActions;
-            for(int i=0;i<3;++i){
+            auto actionGroup=[&](PCWSTR name){
+                auto heading=Text(name,14,true);
+                heading.Margin({2,20,0,8});
+                page.Children().Append(heading);
+                auto card=MakeCard();
+                wuxc::StackPanel rows;
+                card.Child(rows);
+                page.Children().Append(card);
+                return rows;
+            };
+            auto localActions=actionGroup(L"Local settings");
+            AddActionRow(localActions,L"Copy the settings as JSON, then paste them into the mod’s Advanced page in Windhawk.",copy);
+            AddActionRow(localActions,L"Clear local overrides and return to Windhawk settings.",reset);
+            auto languageActions=actionGroup(L"Languages");
+            AddActionRow(languageActions,L"Install or update a local translation pack.",languages);
+            wuxc::Button translation;
+            translation.Content(winrt::box_value(winrt::hstring{localization::Text(L"Submit a translation")}));
+            translation.Click([this](auto const&,auto const&){
+                status.Text(localization::Text(OpenTranslationDraft() ?
+                    L"Issue draft opened in your browser." : L"Could not open GitHub."));
+            });
+            AddActionRow(languageActions,L"Open a GitHub draft and attach your language pack.",translation);
+            auto helpActions=actionGroup(L"Help & diagnostics");
+            auto addHelpAction=[&](int i){
                 constexpr PCWSTR labels[]={L"Report a bug",L"Request a feature",L"Copy diagnostics"};
                 wuxc::Button button;
                 constexpr PCWSTR descriptions[]={
@@ -11446,7 +11556,8 @@ struct SettingsView {
                     }catch(...){status.Text(localization::Text(L"Could not complete the action."));}
                 });
                 AddActionRow(helpActions,descriptions[i],button);
-            }
+            };
+            addHelpAction(2);
             wuxc::Button test;
             test.Content(winrt::box_value(winrt::hstring{localization::Text(L"Send test notification")}));
             test.Click([this](auto const&,auto const&){
@@ -11456,15 +11567,8 @@ struct SettingsView {
                     L"Could not send the test notification. Check Windows notification settings."));
             });
             AddActionRow(helpActions,L"Try a Windows notification without waiting for prayer time.",test);
-            wuxc::Button translation;
-            translation.Content(winrt::box_value(winrt::hstring{localization::Text(L"Submit a translation")}));
-            translation.Click([this](auto const&,auto const&){
-                status.Text(localization::Text(OpenTranslationDraft() ?
-                    L"Issue draft opened in your browser." : L"Could not open GitHub."));
-            });
-            AddActionRow(helpActions,L"Open a GitHub draft and attach your language pack.",translation);
-            helpCard.Child(helpActions);
-            page.Children().Append(helpCard);
+            addHelpAction(0);
+            addHelpAction(1);
             break;
         }}
         UpdateEnabled();
@@ -11990,6 +12094,7 @@ static int ReadIntSetting(PCWSTR key, int missingDefault = 0)
 static void LoadModSettings()
 {
     localization::Load(ReadSetting(L"General.DisplayLanguage"));
+    localization::notifyLanguageChanges.store(ReadIntSetting(L"General.LanguageNotifications", 0) != 0);
     g_use12HourTime = ReadSetting(L"General.TimeFormat") == L"12h";
     g_showAmPm = ReadIntSetting(L"General.ShowAmPm", 1) != 0;
     std::wstring position = ReadSetting(L"General.Position");
@@ -12117,6 +12222,7 @@ static void LoadModSettings()
     bool changed = g_mosque != mosque || g_refreshHours != hours;
     g_mosque = mosque;
     g_refreshHours = hours;
+    localization::catalogRefreshHours.store(hours);
     if (changed)
         g_scheduleConfigGeneration.fetch_add(1, std::memory_order_release);
     ReleaseSRWLockExclusive(&g_settingsLock);

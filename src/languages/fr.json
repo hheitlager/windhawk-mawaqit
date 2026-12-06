@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "fr",
-  "revision": 2,
+  "revision": 3,
   "strings": {
     "Today": "Aujourd’hui",
     "Yesterday": "Hier",
@@ -186,7 +186,7 @@
     "Start after Now ends. Use 0 for Off.": "Commence à la fin de « Maintenant ». Saisissez 0 pour désactiver.",
     "Use 0 to keep the popup open until it is dismissed.": "Saisissez 0 pour garder la fenêtre ouverte jusqu’à sa fermeture manuelle.",
     "Follow the taskbar pill opacity or set a separate value.": "Reprenez l’opacité de l’horloge de la barre des tâches ou définissez une autre valeur.",
-    "How often to refresh the prayer schedule, in hours.": "Fréquence d’actualisation des horaires, en heures.",
+    "How often to refresh the prayer schedule, in hours.": "Fréquence, en heures, de l’actualisation des horaires de prière et de la vérification des langues disponibles.",
     "No delay": "Sans délai",
     "500 ms (Default)": "500 ms (par défaut)",
     "5 seconds (Default)": "5 secondes (par défaut)",
@@ -314,6 +314,16 @@
     "Try a Windows notification without waiting for prayer time.": "Essayez une notification Windows sans attendre l’heure de la prière.",
     "notifications.prayer-time": "C’est l’heure de la prière : {prayer}",
     "notifications.mute": "Désactiver les notifications pour {prayer}",
-    "notifications.unmute": "Réactiver les notifications pour {prayer}"
+    "notifications.unmute": "Réactiver les notifications pour {prayer}",
+    "Local settings": "Paramètres locaux",
+    "Languages": "Langues",
+    "Help & diagnostics": "Aide et diagnostic",
+    "Language pack notifications": "Notifications des packs de langue",
+    "Get a Windows notification for new languages or updates to your active translation.": "Recevez une notification Windows lorsqu’une langue est ajoutée ou qu’une mise à jour est disponible pour votre traduction actuelle.",
+    "Mawaqit language packs": "Packs de langue Mawaqit",
+    "New languages and a translation update are available.": "De nouvelles langues et une mise à jour de la traduction sont disponibles.",
+    "New languages are available.": "De nouvelles langues sont disponibles.",
+    "A translation update is available.": "Une mise à jour de la traduction est disponible.",
+    "Open Quick setup → Display language to see what’s available.": "Ouvrez Configuration rapide → Langue d’affichage pour voir les nouveautés."
   }
 }

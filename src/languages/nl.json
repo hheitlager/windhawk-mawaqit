@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "nl",
-  "revision": 9,
+  "revision": 10,
   "strings": {
     "Today": "Vandaag",
     "Yesterday": "Gisteren",
@@ -186,7 +186,7 @@
     "Start after Now ends. Use 0 for Off.": "Begint nadat ‘Nu’ afloopt. Gebruik 0 om uit te schakelen.",
     "Use 0 to keep the popup open until it is dismissed.": "Gebruik 0 om de pop-up open te houden tot je deze sluit.",
     "Follow the taskbar pill opacity or set a separate value.": "Volg de dekking van de taakbalkklok of kies een eigen waarde.",
-    "How often to refresh the prayer schedule, in hours.": "Hoe vaak de gebedstijden worden vernieuwd, in uren.",
+    "How often to refresh the prayer schedule, in hours.": "Hoe vaak de gebedstijden en de lijst met beschikbare talen worden gecontroleerd, in uren.",
     "No delay": "Geen vertraging",
     "500 ms (Default)": "500 ms (standaard)",
     "5 seconds (Default)": "5 seconden (standaard)",
@@ -301,6 +301,29 @@
     "Try a Windows notification without waiting for prayer time.": "Probeer een Windows-melding zonder op de gebedstijd te wachten.",
     "notifications.prayer-time": "Tijd voor {prayer}",
     "notifications.mute": "Meldingen voor {prayer} dempen",
-    "notifications.unmute": "Meldingen voor {prayer} inschakelen"
+    "notifications.unmute": "Meldingen voor {prayer} inschakelen",
+    "Local settings": "Lokale instellingen",
+    "Languages": "Talen",
+    "Help & diagnostics": "Hulp en diagnose",
+    "Language pack notifications": "Taalpakketmeldingen",
+    "Get a Windows notification for new languages or updates to your active translation.": "Ontvang een Windows-melding bij nieuwe talen of een update voor de taal die je gebruikt.",
+    "Mawaqit language packs": "Mawaqit-taalpakketten",
+    "New languages and a translation update are available.": "Er zijn nieuwe talen en een vertaalupdate beschikbaar.",
+    "New languages are available.": "Er zijn nieuwe talen beschikbaar.",
+    "A translation update is available.": "Er is een vertaalupdate beschikbaar.",
+    "Open Quick setup → Display language to see what’s available.": "Ga naar Snel instellen → Taalweergave om te zien wat er beschikbaar is.",
+    "250 ms": "250 ms",
+    "750 ms": "750 ms",
+    "AH": "AH",
+    "Loading...": "Laden…",
+    "Muharram": "Moeharram",
+    "Rabi' al-Awwal": "Rabi al-awwal",
+    "Rabi' al-Thani": "Rabi al-thani",
+    "Rajab": "Radjab",
+    "Ramadan": "Ramadan",
+    "Safar": "Safar",
+    "Shawwal": "Sjawwal",
+    "m": "m",
+    "s": "s"
   }
 }
