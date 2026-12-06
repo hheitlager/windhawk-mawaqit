@@ -2,7 +2,7 @@
 
 ## v0.8.0 — Appearance & usability
 
-**Status:** Feature complete; in final testing. The latest public catalog release remains v0.7.1.
+**Status:** Accepted in Windhawk.
 
 ### Completed for v0.8.0
 
@@ -18,19 +18,21 @@
 
 The v0.8.0 settings structure preserves the mosque identifier, selected theme, and taskbar position. Other v0.7.1 settings are not automatically migrated and reset to v0.8.0 defaults. The optional PowerShell migration helper discussed during development is **not included** in the release, so users need to reapply other preferences manually.
 
-## v0.9.0 — Localization & religious calendar integration
+## v0.9.0 — Settings, localization & prayer alerts
 
-**Status:** Planned — internal development milestone.
+**Status:** Release candidate.
 
-### Planned investigations and features
+- Dedicated Settings window with live previews, local saving, and diagnostics.
+- Browse yesterday, today, and tomorrow in the prayer schedule, with Gregorian and Hijri dates and a local prayer tracker.
+- Optional Windows prayer notifications with per-prayer mute controls and an Advanced test button.
+- Downloadable Arabic, Dutch, French, German, and Turkish translations, with English built in.
+- More pill and schedule icons, independent next-prayer time visibility, and new popup animations and footer countdown formats.
 
-- **Localization:** Investigate multilingual UI support, automatic language detection, and manual language selection.
-- **Ramadan & holy moments:** Investigate Ramadan-specific features, important Islamic dates, and integration with available Mawaqit data.
-- **Community feature review:** Revisit collected suggestions and evaluate usefulness, feasibility, and compatibility.
+## Backlog
 
-### Potential graduation to v1.0.0
-
-If v0.9.0 delivers its planned functionality and passes stability, compatibility, and release testing, the project may move directly to **v1.0.0**, marking the first stable release. This is a goal, not a guaranteed release commitment.
+- Explore Ramadan-specific presentation and other Islamic calendar additions.
+- Evaluate full right-to-left layout and additional community translations.
+- Consider a stable v1.0.0 after compatibility and stability testing.
 
 ---
 

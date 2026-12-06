@@ -1,12 +1,14 @@
 # Troubleshooting
 
-This guide covers the upcoming **v0.8.0** settings. The update is still in final testing; the latest public Windhawk catalog release remains v0.7.1, so settings in the two versions are organized differently.
+This guide covers v0.9.0. Check the version shown in Windhawk before following a menu path.
 
 ## No prayer times
 
 Confirm your mosque identifier or full Mawaqit URL is valid, the mosque publishes a schedule, and `mawaqit.net` is reachable. Verify your Windows date and time. The mod cannot invent missing schedule data. A valid local cache may continue working temporarily while offline.
 
 ## Settings changed after upgrading
+
+The 0.9.0 update retains the 0.8.0 settings structure. If Windhawk edits appear to have no effect, check for saved local overrides and use **Advanced → Use Windhawk settings** if you want to clear them.
 
 Before updating from v0.7.1, back up the current settings JSON. The v0.8.0 settings structure is new: the mosque identifier, selected theme, and taskbar position are preserved, while other settings use v0.8.0 defaults. **No migration helper is included with this release.** Reapply other preferences manually using the [Configuration Reference](CONFIGURATION.md).
 
@@ -35,6 +37,16 @@ The Monochrome theme follows Windows light/dark appearance when automatic theme 
 ## Text or popup is clipped
 
 For the pill, use automatic width (`Width = 0`) or a fixed width of at least 190 px, and check margins, padding, font size, and taskbar space. For the popup, reduce its base font size or overall scale. Long mosque names and optional schedule rows increase the required popup space.
+
+## Prayer notification does not appear
+
+1. Use **Advanced → Help & feedback → Send test notification**.
+2. Check Notification Center, Windows notification settings for **Mawaqit Prayer Clock**, and Do Not Disturb.
+3. For scheduled alerts, enable **Prayer notifications** under **Popup → Behavior** and make sure the prayer’s bell is enabled. Alerts use the scheduled prayer time, without the Iqamah delay, and are not replayed after the scheduled minute.
+
+## Display language does not change
+
+Save the selection in **Quick setup**. A downloadable pack needs access to GitHub; English is available offline. For a manually installed pack, open the correct folder from **Advanced → Open language folder** and check its locale and revision. If GitHub still serves an older revision, try again later.
 
 ## Reporting an issue
 

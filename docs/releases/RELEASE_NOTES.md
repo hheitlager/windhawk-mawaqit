@@ -1,6 +1,14 @@
-# Mawaqit Prayer Clock v0.8.0 — upcoming
+# Mawaqit Prayer Clock v0.9.0 — release candidate
 
-v0.8.0 is feature complete and undergoing final testing. The latest public Windhawk catalog release remains v0.7.1. These notes describe the planned update and should be finalized against the exact published build.
+- Dedicated Settings window with live previews, local saving, and diagnostics.
+- Browse yesterday, today, and tomorrow in the prayer schedule, with Gregorian and Hijri dates and a local prayer tracker.
+- Optional Windows prayer notifications with per-prayer mute controls and an Advanced test button.
+- Downloadable Arabic, Dutch, French, German, and Turkish translations, with English built in.
+- More pill and schedule icons, independent next-prayer time visibility, and new popup animations and footer countdown formats.
+
+Upgrades from v0.8.0 retain existing settings keys and defaults. If you are upgrading from v0.7.1, the v0.8 settings redesign preserves the mosque identifier, theme, and taskbar position; back up and reapply other preferences manually.
+
+# Mawaqit Prayer Clock v0.8.0
 
 ### Highlights
 - Reorganized settings and expanded appearance controls, including pill and popup typography, border opacity, and additional color override roles.
