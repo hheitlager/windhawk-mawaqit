@@ -1,6 +1,6 @@
 # Configuration reference
 
-This guide describes the v0.8.0 source settings. Release preparation is complete in the repository, but the latest release information here still identifies v0.7.1 as the latest public Windhawk catalog release. Check the catalog before treating v0.8.0 as publicly available. Configure options in Windhawk’s normal **Settings** tab. Setting names are grouped by their parent sections; for example, `General.Theme`, `TaskbarPill.Layout.Style`, and `Popup.Typography.TextShadow`.
+This guide covers v0.9.0. Right-click the taskbar clock and choose **Settings** to preview and save changes locally. Windhawk’s **Settings** tab also exposes the underlying settings. Saved local overrides take precedence; use **Advanced → Use Windhawk settings** to clear them.
 
 > **Upgrading from v0.7.1:** back up your settings first. The new structure preserves your mosque identifier, selected theme, and taskbar position. Other display, layout, appearance, popup, and custom-color settings reset to the v0.8 defaults. There is no migration helper bundled with this release; reapply other preferences manually.
 
@@ -12,6 +12,7 @@ This guide describes the v0.8.0 source settings. Release preparation is complete
 | `Theme`          |                       `system` | `system`, `monochrome`, `traditional`, `catppuccin`, `catppuccin-latte`, `emberveil`, `emberveil-midnight`, `emberveil-daybreak`, `emerald-mosque`, `dracula`, `dracula-light`, `nord`, `nord-light`, `gruvbox`, `gruvbox-light`, `tokyo-night`, `tokyo-night-day`, `solarized-dark`, `solarized-light`, `rose-pine`, `everforest`, `synthwave-84`, `flexoki`, `kanagawa`, `ayu`, `one-dark`, `custom` |
 | `AutomaticTheme` |                        `false` | Switch between supported light/dark counterparts when Windows appearance changes                                                                                                                                                                                                                                                                                                                       |
 | `Position`       |                  `before-tray` | `before-tray`, `after-tray`, `before-start`, `before-icons`, `after-icons`, `center` (experimental)                                                                                                                                                                                                                                                                                                    |
+| `DisplayLanguage` | `system` | Follow Windows, use built-in English, or select a downloadable language pack. |
 | `TimeFormat`     |                          `24h` | `24h` or `12h`; affects scheduled times, not countdowns or Iqamah offsets                                                                                                                                                                                                                                                                                                                              |
 | `ShowAmPm`       |                         `true` | Show AM/PM for 12-hour times; ignored in 24-hour format                                                                                                                                                                                                                                                                                                                                                |
 | `TextShadow`     |                        `false` | Add a subtle shadow to popup text                                                                                                                                                                                                                                                                                                                                                                      |
@@ -41,7 +42,8 @@ To find your mosque, open its page on [Mawaqit](https://mawaqit.net/) and copy t
 | Setting | Default | Values / meaning |
 |---|---:|---|
 | `ShowNextPrayer` | `name` | `none`, `name`, `icon`, or `both` |
-| `NextPrayerIconStyle` | `prayer-period` | `prayer-period` or `mosque`; used when the selected next-prayer display includes an icon |
+| `ShowNextPrayerTime` | `true` | Show the scheduled time beside the next prayer name or icon |
+| `NextPrayerIconStyle` | `prayer-period` | `prayer-period`, `mosque`, `grand-mosque`, `dua`, `crescent-star`, `clock`, or `celestial`; applies when icons are shown |
 | `ShowCountdown` | `true` | Show time remaining until the next prayer |
 | `ShowIqamahTime` | `true` | Show published Iqamah delays beside the countdown and in the popup |
 | `ShowFajrWindowCountdown` | `false` | Add Shuruq and mosque-provided Imsak rows; after Fajr, count down to Shuruq. Imsak is informational. |
@@ -77,6 +79,11 @@ To find your mosque, open its page on [Mawaqit](https://mawaqit.net/) and copy t
 | `AutoCloseSeconds` | `5` | 0 disables; otherwise 1–300 seconds outside the pill and popup |
 | `HoverOpenDelayMs` | `500` | 0–5000 ms before hover opens; leaving or pressing a mouse button cancels the pending open |
 | `HoverCloseDelayMs` | `500` | 0–5000 ms after leaving both pill and popup |
+| `PrayerNotifications` | `false` | Windows alerts at prayer time; use the bells to mute individual prayers |
+| `PrayerTracker` | `true` | Mark completed prayers locally; disabling preserves saved marks |
+| `MinimumNowMinutes` | `5` | 0–60 minutes; a later Iqamah extends the Now period |
+| `PassedReminderMinutes` | `30` | 0–180 minutes after Now ends; 0 disables the reminder |
+| `Animation` | `reveal-settle` | Slide, Reveal, Reveal & Settle, Fade, Scale & Fade, or Soft Spring |
 
 Hover-opened popups close after the pointer leaves both the pill and popup. Clicking the pill or interacting with the popup pins it. Auto-close does not run down while the pointer is using the popup.
 
@@ -92,6 +99,7 @@ Hover-opened popups close after the pointer leaves both the pill and popup. Clic
 
 | Setting | Default | Meaning |
 |---|---:|---|
+| `PrayerIconStyle` | `prayer-period` | `prayer-period`, `celestial` (preview), or `clock` |
 | `ShowPrayerIcons` | `true` | Show an icon beside each prayer |
 | `HighlightNextPrayer` | `true` | Highlight the upcoming prayer |
 | `ShowNextPrayerBorder` | `true` | Draw a border around the upcoming prayer row |
@@ -106,6 +114,7 @@ Hover-opened popups close after the pointer leaves both the pill and popup. Clic
 | `BackgroundStyle` | `follow-pill` | `follow-pill`, `solid`, `transparent`, `blur`, or `acrylic` |
 | `BackgroundOpacity` | `-1` | `-1` follows pill opacity; otherwise 0–100% |
 | `ShowBorder` | `true` | Show the popup outline |
+| `FooterCountdownFormat` | `compact` | `compact`, `short-units`, or `full-words`; affects only the popup footer |
 | `ShowSeparators` | `true` | Show popup divider lines |
 | `FontSize` | `15` | Popup base font size, 10–24 px; larger text expands the layout |
 | `FontWeight` | `normal` | `normal`, `medium`, `semibold`, or `bold` |
@@ -113,7 +122,7 @@ Hover-opened popups close after the pointer leaves both the pill and popup. Clic
 
 ## Theme color overrides
 
-All values are empty by default and accept `#RRGGBB` or `RRGGBB` (six hexadecimal digits). Surrounding whitespace is ignored. Empty or invalid values inherit the resolved theme color. 
+All values are empty by default and accept `#RRGGBB` or `RRGGBB` (six hexadecimal digits). Surrounding whitespace is ignored. Empty or invalid values inherit the resolved theme color.
 
 Nonempty overrides apply when switching themes until cleared, except `Pill.Separator`, which is shown only with the Custom theme. Empty or invalid values inherit the resolved theme color. All override fields are empty by default and accept `#RRGGBB` or `RRGGBB` (six hexadecimal digits).
 
@@ -127,6 +136,16 @@ The mod settings editor is the authority for the exact stored key paths. Empty f
 ## Refresh interval
 
 `Advanced → Refresh interval (hours)` accepts **1–720 hours** and defaults to **168 hours (7 days)**. For example, 24 is daily and 720 is every 30 days. Failed requests retry after one hour; matching cached schedule data may be reused after Explorer restarts.
+
+## Language packs and notifications
+
+Use **Quick setup → Display language** and save. Downloadable packs are marked in the picker; use the refresh button when a pack update is available. Local packs can be placed via **Advanced → Open language folder**.
+
+Use **Advanced → Help & feedback → Send test notification** to check Windows delivery. The test works even when scheduled alerts are off. Each bell controls that prayer across days.
+
+## Upgrading from v0.8.0
+
+Upgrades from v0.8.0 retain existing settings keys and defaults. If you are upgrading from v0.7.1, the v0.8 settings redesign preserves the mosque identifier, theme, and taskbar position; back up and reapply other preferences manually.
 
 ## Upgrade from v0.7.1
 

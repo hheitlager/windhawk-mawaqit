@@ -4,10 +4,10 @@ This document outlines the development workflow, versioning conventions, and rel
 
 ## Source of Truth
 
-- **Latest accepted release at this update:** v0.7.1, accepted upstream on 21 October 2026.
-- **Current milestone:** v0.8.0 is feature complete and in final testing; see the [roadmap](../planning/ROADMAP.md).
+- **Accepted baseline:** v0.8.0.
+- **Release candidate:** v0.9.0; see the [roadmap](../planning/ROADMAP.md).
 - **Canonical source:** `src/windhawk-mawaqit.wh.cpp`. Update this file only when preparing a deliberate release. Keep development changes separate until ready.
-    
+
 Historical release files should remain preserved.
 
 ## Implementation Considerations
@@ -24,7 +24,7 @@ Historical release files should remain preserved.
 3. Test compilation, upgrade behavior, live updates, monitor positioning, popup appearance, offline/cache behavior, and Explorer reload where applicable. Record manual migration limits clearly when no helper is shipped.
 4. Update affected documentation when functionality or behavior changes.
 5. Record what was actually tested versus statically reviewed. Local testing does not guarantee compatibility across all Windows 11 builds.
-    
+
 Before committing, verify relative documentation and screenshot links and run `git diff --check`.
 
 ## Versioning & Releases
@@ -49,7 +49,7 @@ Mawaqit follows [Semantic Versioning](https://semver.org/) using `MAJOR.MINOR.PA
 - Windhawk metadata uses a supported development version during testing and the final numeric version when publishing. Do not put internal testing labels into `@version` metadata or public release documentation.
 - Keep Windhawk version metadata, GitHub release tags, and release documentation consistent.
 - Existing releases retain their original version numbers. These conventions apply to future releases.
-    
+
 ### Release Process
 
 **Develop → Test → Document → Release**
@@ -61,7 +61,7 @@ Before publishing:
 4. Update the changelog, release notes, and affected user documentation.
 5. Document breaking changes, known issues, and settings migration requirements; distinguish built-in migration from separate optional tools.
 6. Update the canonical release source and numeric version metadata when ready to publish.
-    
+
 Keep the release process lightweight and proportional to the changes.
 
 ## Code Review Guidelines
@@ -82,6 +82,9 @@ Use these guidelines for human and AI-assisted reviews. Apply checks proportiona
 - **Popup:** Click and hover interactions, dismissal timers, long mosque names, changing prayer rows, and varying DPI.
 - **Schedules:** Valid/invalid mosque IDs, fresh/stale cache, offline mode, failed fetch/retry, year boundaries, and source-provided Iqamah times crossing midnight.
 - **Taskbar:** Primary and secondary monitors, all supported positions, display reconnect, taskbar rebuild, Explorer restart, repeated enable/disable, and sleep/resume.
+
+- **Language packs:** Keep `src/languages/index.json` in sync with each pack’s revision. Preserve placeholders such as `{prayer}`, and test language selection, fallback, and updates.
+- **Notifications:** Test the Advanced button and a scheduled alert. Verify per-prayer mute, duplicate suppression, and the case where the machine resumes after the scheduled minute. Keep toast delivery outside the synchronous taskbar callback.
 
 ### Review Reporting
 
